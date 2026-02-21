@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Love ❤️</title>
+    <meta name="description" content="A romantic birthday celebration — Happy Birthday, Love! Celebrating you on 2nd March.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+</head>
+<body>
+
+    <!-- Custom Heart Cursor Trail -->
+    <div id="cursor-trail"></div>
+
+    <!-- Floating Hearts Background -->
+    <div id="floating-hearts" aria-hidden="true"></div>
+
+    <!-- Sparkle Particles -->
+    <div id="sparkles" aria-hidden="true"></div>
+
+    <!-- ============ NAVIGATION ============ -->
+    <nav class="navbar" id="navbar">
+        <a href="#hero" class="nav-logo">❤️</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#memories">Memories</a></li>
+            <li><a href="#reasons">Why I Love You</a></li>
+            <li><a href="#message">Message</a></li>
+            <li><a href="#surprise">Surprise</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-hearts" aria-hidden="true">
+                <span class="floating-heart h1">❤️</span>
+                <span class="floating-heart h2">💕</span>
+                <span class="floating-heart h3">❤️</span>
+                <span class="floating-heart h4">💗</span>
+                <span class="floating-heart h5">❤️</span>
+            </div>
+            <h1 class="hero-title animate-fade-in">Happy Birthday, Love ❤️</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Celebrating you on 2nd March</p>
+            <button class="cta-button animate-fade-in-delay2" id="openHeart">
+                <span class="cta-icon">💌</span> Open My Heart
+            </button>
+        </div>
+        <div class="hero-scroll-hint" aria-hidden="true">
+            <span class="scroll-arrow">↓</span>
+        </div>
+    </section>
+
+    <!-- ============ LOVE LETTER (HIDDEN) ============ -->
+    <section class="love-letter" id="loveLetter">
+        <div class="letter-container">
+            <div class="letter-seal">💌</div>
+            <div class="letter-content">
+                <h2 class="letter-heading">My Dearest Love,</h2>
+                <p class="letter-text">
+                    When you said "I love you," I felt the best feeling I've ever known.
+                    And when you said "I love you" on voice — that was the best day of my life.
+                </p>
+                <p class="letter-text">
+                    Every moment with you feels like a dream I never want to wake up from.
+                    Today is your day, and I want you to know that you are the most beautiful thing
+                    that has ever happened to me.
+                </p>
+                <p class="letter-sign">Forever yours ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ COUNTDOWN ============ -->
+    <section class="countdown-section" id="countdown">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Counting Down to Your Day</h2>
+            <div class="countdown-timer" id="countdownTimer">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+            <p class="countdown-message" id="countdownMessage"></p>
+        </div>
+    </section>
+
+    <!-- ============ OUR MEMORIES ============ -->
+    <section class="memories" id="memories">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Our Memories</h2>
+            <p class="section-subtitle scroll-reveal">Every moment with you is a treasure</p>
+            <div class="gallery-carousel">
+                <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous">❮</button>
+                <div class="carousel-track-container">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Card 1: Couple under stars -->
+                        <div class="carousel-card">
+                            <div class="memory-illustration">
+                                <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <radialGradient id="sky1" cx="50%" cy="30%" r="70%">
+                                            <stop offset="0%" stop-color="#2D1B4E"/>
+                                            <stop offset="100%" stop-color="#1A0A2E"/>
+                                        </radialGradient>
+                                        <radialGradient id="moon1" cx="40%" cy="40%">
+                                            <stop offset="0%" stop-color="#FFF8E7"/>
+                                            <stop offset="100%" stop-color="#FFE4B5"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <rect width="300" height="300" rx="16" fill="url(#sky1)"/>
+                                    <circle cx="230" cy="60" r="25" fill="url(#moon1)" opacity="0.9"/>
+                                    <!-- Stars -->
+                                    <circle cx="50" cy="40" r="1.5" fill="#fff" opacity="0.8"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
+                                    <circle cx="120" cy="25" r="1" fill="#fff" opacity="0.6"><animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/></circle>
+                                    <circle cx="180" cy="50" r="1.5" fill="#fff" opacity="0.7"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/></circle>
+                                    <circle cx="80" cy="70" r="1" fill="#fff" opacity="0.5"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="1.8s" repeatCount="indefinite"/></circle>
+                                    <circle cx="260" cy="90" r="1.2" fill="#fff" opacity="0.6"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/></circle>
+                                    <circle cx="40" cy="110" r="1" fill="#fff" opacity="0.7"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.2s" repeatCount="indefinite"/></circle>
+                                    <circle cx="150" cy="80" r="1.3" fill="#fff" opacity="0.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.7s" repeatCount="indefinite"/></circle>
+                                    <!-- Ground -->
+                                    <ellipse cx="150" cy="280" rx="160" ry="40" fill="#1E0F30" opacity="0.6"/>
+                                    <!-- Couple silhouette - close together -->
+                                    <g transform="translate(110, 160)">
+                                        <!-- Person 1 (her) -->
+                                        <circle cx="25" cy="15" r="14" fill="#3D2555"/>
+                                        <path d="M5,40 Q25,25 45,40 L40,110 Q25,115 10,110 Z" fill="#3D2555"/>
+                                        <!-- Hair flowing -->
+                                        <path d="M12,10 Q5,25 8,45" stroke="#3D2555" stroke-width="6" fill="none"/>
+                                        <!-- Person 2 (him) -->
+                                        <circle cx="55" cy="12" r="13" fill="#3D2555"/>
+                                        <path d="M38,35 Q55,22 72,35 L68,110 Q55,115 42,110 Z" fill="#3D2555"/>
+                                        <!-- Arm around her -->
+                                        <path d="M42,50 Q30,45 20,55" stroke="#3D2555" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                        <!-- Shared heart above -->
+                                        <g transform="translate(35, -15)">
+                                            <path d="M5,0 C5,-5 0,-8 0,-4 C0,-8 -5,-5 -5,0 C-5,5 0,8 0,5 C0,8 5,5 5,0Z" fill="#E04060" opacity="0.9">
+                                                <animate attributeName="opacity" values="0.6;1;0.6" dur="1.5s" repeatCount="indefinite"/>
+                                                <animateTransform attributeName="transform" type="scale" values="1;1.15;1" dur="1.5s" repeatCount="indefinite"/>
+                                            </path>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <p class="memory-caption">Under the stars together ✨</p>
+                        </div>
+
+                        <!-- Card 2: Couple hugging -->
+                        <div class="carousel-card">
+                            <div class="memory-illustration">
+                                <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="sunset2" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#FF7E5F"/>
+                                            <stop offset="50%" stop-color="#FEB47B"/>
+                                            <stop offset="100%" stop-color="#FFD1DC"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="300" height="300" rx="16" fill="url(#sunset2)"/>
+                                    <!-- Sun glow -->
+                                    <circle cx="150" cy="180" r="50" fill="#FFE4B5" opacity="0.5"/>
+                                    <circle cx="150" cy="180" r="35" fill="#FFF8DC" opacity="0.6"/>
+                                    <!-- Couple hugging silhouette -->
+                                    <g transform="translate(110, 100)">
+                                        <!-- Person 1 -->
+                                        <circle cx="30" cy="20" r="16" fill="#5C2434"/>
+                                        <path d="M10,45 Q30,30 50,45 L45,130 Q30,135 15,130 Z" fill="#5C2434"/>
+                                        <!-- Person 2 - overlapping (hugging) -->
+                                        <circle cx="55" cy="17" r="15" fill="#5C2434"/>
+                                        <path d="M35,40 Q55,28 75,40 L70,130 Q55,135 40,130 Z" fill="#5C2434"/>
+                                        <!-- Arms wrapping around -->
+                                        <path d="M15,55 Q5,65 10,80" stroke="#5C2434" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                        <path d="M70,55 Q80,65 75,80" stroke="#5C2434" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                        <!-- Hearts floating up -->
+                                        <g>
+                                            <text font-size="14" x="20" y="-5" fill="#E04060">❤️</text>
+                                            <animateTransform attributeName="transform" type="translate" values="0,0;-5,-20;-3,-40" dur="3s" repeatCount="indefinite"/>
+                                            <animate attributeName="opacity" values="1;0.7;0" dur="3s" repeatCount="indefinite"/>
+                                        </g>
+                                        <g>
+                                            <text font-size="10" x="50" y="-10" fill="#E04060">💕</text>
+                                            <animateTransform attributeName="transform" type="translate" values="0,0;8,-25;5,-45" dur="3.5s" repeatCount="indefinite"/>
+                                            <animate attributeName="opacity" values="1;0.6;0" dur="3.5s" repeatCount="indefinite"/>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <p class="memory-caption">In your warm embrace 🤗</p>
+                        </div>
+
+                        <!-- Card 3: Walking together -->
+                        <div class="carousel-card">
+                            <div class="memory-illustration">
+                                <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="garden3" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#FFDDE4"/>
+                                            <stop offset="100%" stop-color="#B5EAD7"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="300" height="300" rx="16" fill="url(#garden3)"/>
+                                    <!-- Path/ground -->
+                                    <ellipse cx="150" cy="270" rx="170" ry="50" fill="#A8D5BA" opacity="0.5"/>
+                                    <!-- Cherry blossom tree -->
+                                    <rect x="220" y="100" width="12" height="140" rx="3" fill="#8B6B5A"/>
+                                    <circle cx="226" cy="85" r="40" fill="#FFB6C1" opacity="0.6"/>
+                                    <circle cx="240" cy="95" r="30" fill="#FF9DAE" opacity="0.5"/>
+                                    <circle cx="212" cy="95" r="28" fill="#FFC0CB" opacity="0.5"/>
+                                    <!-- Falling petals -->
+                                    <g fill="#FFB6C1" opacity="0.7">
+                                        <ellipse cx="200" cy="130" rx="4" ry="2.5">
+                                            <animateTransform attributeName="transform" type="translate" values="0,0;-20,60;-35,120" dur="4s" repeatCount="indefinite"/>
+                                            <animateTransform attributeName="transform" type="rotate" values="0;45;90;135;180" dur="4s" repeatCount="indefinite" additive="sum"/>
+                                        </ellipse>
+                                        <ellipse cx="240" cy="110" rx="3.5" ry="2">
+                                            <animateTransform attributeName="transform" type="translate" values="0,0;-15,50;-25,100" dur="5s" repeatCount="indefinite"/>
+                                        </ellipse>
+                                        <ellipse cx="215" cy="120" rx="3" ry="2">
+                                            <animateTransform attributeName="transform" type="translate" values="0,0;-10,70;-30,140" dur="4.5s" repeatCount="indefinite"/>
+                                        </ellipse>
+                                    </g>
+                                    <!-- Couple walking & holding hands -->
+                                    <g transform="translate(60, 130)">
+                                        <!-- Person 1 -->
+                                        <circle cx="28" cy="18" r="14" fill="#5C2434"/>
+                                        <path d="M12,40 Q28,28 44,40 L40,110 Q28,118 16,110 Z" fill="#5C2434"/>
+                                        <!-- Dress detail -->
+                                        <path d="M16,85 Q28,95 40,85 L44,110 Q28,120 12,110 Z" fill="#7B3A50"/>
+                                        <!-- Person 2 -->
+                                        <circle cx="68" cy="14" r="13" fill="#5C2434"/>
+                                        <path d="M52,35 Q68,24 84,35 L80,110 Q68,115 56,110 Z" fill="#5C2434"/>
+                                        <!-- Holding hands -->
+                                        <line x1="44" y1="60" x2="52" y2="58" stroke="#5C2434" stroke-width="5" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <p class="memory-caption">Walking through our garden of love 🌸</p>
+                        </div>
+
+                        <!-- Card 4: Dancing together -->
+                        <div class="carousel-card">
+                            <div class="memory-illustration">
+                                <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <radialGradient id="glow4" cx="50%" cy="50%">
+                                            <stop offset="0%" stop-color="#FFE4EC"/>
+                                            <stop offset="100%" stop-color="#D4A5A5"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <rect width="300" height="300" rx="16" fill="url(#glow4)"/>
+                                    <!-- Glow circle -->
+                                    <circle cx="150" cy="150" r="90" fill="#FFF5F5" opacity="0.3"/>
+                                    <!-- Musical notes floating -->
+                                    <g fill="#B76E79" opacity="0.6">
+                                        <text font-size="18" x="70" y="80">♪</text>
+                                        <animateTransform attributeName="transform" type="translate" values="0,0;10,-20;0,-40" dur="3s" repeatCount="indefinite"/>
+                                    </g>
+                                    <g fill="#B76E79" opacity="0.5">
+                                        <text font-size="22" x="210" y="90">♫</text>
+                                        <animateTransform attributeName="transform" type="translate" values="0,0;-8,-25;0,-50" dur="3.8s" repeatCount="indefinite"/>
+                                    </g>
+                                    <!-- Couple dancing -->
+                                    <g transform="translate(100, 100)">
+                                        <!-- Person 1 (her) - slightly leaning -->
+                                        <circle cx="35" cy="22" r="15" fill="#5C2434"/>
+                                        <path d="M18,45 Q35,32 52,45 L48,100 Q35,120 22,100 Z" fill="#5C2434"/>
+                                        <!-- Dress flare -->
+                                        <path d="M22,85 Q35,100 48,85 Q55,120 35,125 Q15,120 22,85Z" fill="#7B3A50"/>
+                                        <!-- Person 2 (him) -->
+                                        <circle cx="68" cy="18" r="14" fill="#5C2434"/>
+                                        <path d="M52,40 Q68,28 84,40 L80,115 Q68,118 56,115 Z" fill="#5C2434"/>
+                                        <!-- Arms in dance pose -->
+                                        <path d="M52,55 Q40,50 30,60" stroke="#5C2434" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                        <path d="M84,50 Q95,45 100,55" stroke="#5C2434" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                        <path d="M18,55 Q8,50 5,60" stroke="#5C2434" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                        <!-- Gentle sway animation -->
+                                        <animateTransform attributeName="transform" type="rotate" values="-2,50,80;2,50,80;-2,50,80" dur="3s" repeatCount="indefinite"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <p class="memory-caption">Dancing through life together 💃</p>
+                        </div>
+
+                        <!-- Card 5: Couple under umbrella -->
+                        <div class="carousel-card">
+                            <div class="memory-illustration">
+                                <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="rain5" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#BDC3C7"/>
+                                            <stop offset="100%" stop-color="#D5E1DF"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="300" height="300" rx="16" fill="url(#rain5)"/>
+                                    <!-- Rain drops -->
+                                    <g stroke="#A0B0C0" stroke-width="1.5" opacity="0.4">
+                                        <line x1="30" y1="0" x2="25" y2="30"><animate attributeName="y1" values="-20;280" dur="1s" repeatCount="indefinite"/><animate attributeName="y2" values="0;300" dur="1s" repeatCount="indefinite"/></line>
+                                        <line x1="80" y1="0" x2="75" y2="30"><animate attributeName="y1" values="-10;290" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y2" values="10;310" dur="1.2s" repeatCount="indefinite"/></line>
+                                        <line x1="240" y1="0" x2="235" y2="30"><animate attributeName="y1" values="-30;270" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y2" values="-10;290" dur="0.9s" repeatCount="indefinite"/></line>
+                                        <line x1="270" y1="0" x2="265" y2="30"><animate attributeName="y1" values="-5;295" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y2" values="15;315" dur="1.3s" repeatCount="indefinite"/></line>
+                                    </g>
+                                    <!-- Umbrella -->
+                                    <g transform="translate(100, 60)">
+                                        <path d="M0,60 Q50,-10 100,60" fill="#E04060" stroke="#C03050" stroke-width="2"/>
+                                        <line x1="50" y1="60" x2="50" y2="170" stroke="#8B6B5A" stroke-width="3"/>
+                                        <path d="M50,170 Q45,180 40,175" stroke="#8B6B5A" stroke-width="3" fill="none"/>
+                                    </g>
+                                    <!-- Couple under umbrella -->
+                                    <g transform="translate(115, 150)">
+                                        <circle cx="22" cy="15" r="12" fill="#5C2434"/>
+                                        <path d="M8,32 Q22,22 36,32 L33,85 Q22,90 11,85 Z" fill="#5C2434"/>
+                                        <circle cx="50" cy="12" r="11" fill="#5C2434"/>
+                                        <path d="M37,30 Q50,20 63,30 L60,85 Q50,90 40,85 Z" fill="#5C2434"/>
+                                        <!-- Leaning together -->
+                                        <path d="M36,40 Q40,38 42,42" stroke="#5C2434" stroke-width="4" fill="none"/>
+                                    </g>
+                                    <!-- Puddle reflection -->
+                                    <ellipse cx="150" cy="268" rx="50" ry="8" fill="#A0B0C0" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            <p class="memory-caption">Together through every storm 🌧️</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next">❯</button>
+            </div>
+            <!-- Carousel dots -->
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <!-- ============ REASONS I LOVE YOU ============ -->
+    <section class="reasons" id="reasons">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Reasons Why I Love You</h2>
+            <div class="reasons-grid">
+                <div class="reason-card scroll-reveal" data-delay="0">
+                    <div class="reason-icon">💖</div>
+                    <h3>Your Voice</h3>
+                    <p>The way you say "I love you" makes my whole world stop.</p>
+                </div>
+                <div class="reason-card scroll-reveal" data-delay="100">
+                    <div class="reason-icon">🌟</div>
+                    <h3>Your Smile</h3>
+                    <p>It lights up every room and fills my heart with warmth.</p>
+                </div>
+                <div class="reason-card scroll-reveal" data-delay="200">
+                    <div class="reason-icon">🤗</div>
+                    <h3>Your Hugs</h3>
+                    <p>The safest place in the world is in your arms.</p>
+                </div>
+                <div class="reason-card scroll-reveal" data-delay="300">
+                    <div class="reason-icon">✨</div>
+                    <h3>Your Soul</h3>
+                    <p>Beautiful inside and out — you make everything magical.</p>
+                </div>
+                <div class="reason-card scroll-reveal" data-delay="400">
+                    <div class="reason-icon">🥰</div>
+                    <h3>Your Love</h3>
+                    <p>When you said "I love you," it was the best feeling ever.</p>
+                </div>
+                <div class="reason-card scroll-reveal" data-delay="500">
+                    <div class="reason-icon">💫</div>
+                    <h3>Everything</h3>
+                    <p>There aren't enough words — I just love all of you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BIRTHDAY MESSAGE ============ -->
+    <section class="message-section" id="message">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">A Birthday Message For You</h2>
+            <div class="typewriter-container scroll-reveal">
+                <div class="typewriter-text" id="typewriterText"></div>
+                <span class="typewriter-cursor" id="typewriterCursor">|</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SURPRISE ============ -->
+    <section class="surprise" id="surprise">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">One More Thing...</h2>
+            <p class="surprise-text scroll-reveal">I have a little surprise for you 🎁</p>
+            <button class="surprise-btn scroll-reveal" id="surpriseBtn">
+                <span class="surprise-btn-text">🎉 Tap For Surprise!</span>
+            </button>
+            <div class="surprise-message" id="surpriseMessage">
+                <h3>🎂 Happy Birthday, My Love! 🎂</h3>
+                <p>You are the reason I believe in magic. Here's to another year of us — more laughs, more love, more of everything beautiful. I love you endlessly! ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="footer-hearts" aria-hidden="true">
+            <span>❤️</span><span>💕</span><span>❤️</span>
+        </div>
+        <p class="footer-text">Made with all my love, just for you</p>
+        <p class="footer-sub">Forever & Always ∞</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
